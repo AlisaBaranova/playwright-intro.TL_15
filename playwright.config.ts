@@ -5,12 +5,27 @@ import dotenv from 'dotenv';
 import path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
+if (process.env.CI !== 'true') {
+  dotenv.config({ path: 'env/.env' })
+  console.log('Running in local environment')
+} else {
+  console.log('Running in CI environment')
+}
+
+const requiredVars = ['APP_URL',]
+
+// Check for missing variables
+requiredVars.forEach((varName) => {
+  if (!process.env[varName]) {
+    throw new Error(`Missing required environment variable: ${varName}`)
+  }
+})
+
+export const APP_URL: string = process.env.APP_URL!
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-
-
 
 
 /**

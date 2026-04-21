@@ -3,12 +3,12 @@ import {expect, test} from "@playwright/test";
 import { faker } from '@faker-js/faker'
 import 'dotenv/config'
 
-const TD_URL = process.env.APP_URL;
+const APP_URL = process.env.APP_URL;
 const randomUsername = faker.internet.username ();
 const randomPassword = faker.internet.password ()
 
 test.beforeEach(async({ page }) => {
-    await page.goto(TD_URL);
+    await page.goto(APP_URL);
     await page.waitForLoadState('networkidle');
 })
 
