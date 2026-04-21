@@ -7,7 +7,7 @@ test-results/
 blob-report/
 
 # Environment files
-.env
+tests/env/.env
 .env.*
 !.env.example
 
@@ -18,3 +18,8 @@ blob-report/
 # OS files
 .DS_Store
 
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
